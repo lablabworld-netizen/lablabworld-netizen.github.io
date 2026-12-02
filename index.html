@@ -41,6 +41,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:0 16px 32px}
 // ここにゲームを追加する： dir = フォルダ名
 const GAMES=[
   {dir:'bowling',title:'ローリング・ストライク',desc:'指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！',tags:['スマホ向け','1プレイ1分']},
+  {dir:'chaos-soccer',title:'カオスサッカー',desc:'殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！',tags:['スマホ向け','1プレイ90秒','3D']},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 document.getElementById('list').innerHTML=GAMES.map(g=>`
