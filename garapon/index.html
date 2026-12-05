@@ -65,6 +65,12 @@ details summary{cursor:pointer;font-weight:800;font-size:14px;margin-top:8px;col
 .stat{text-align:center;font-weight:800;font-size:15px}
 .new{color:#fff;background:var(--red);border-radius:6px;padding:1px 6px;font-size:13px;margin-left:4px}
 .row{display:flex;gap:8px}.row .btn{flex:1}
+.share{display:flex;gap:8px;margin-top:12px}
+.share a,.share button{flex:1;min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;
+ font:800 16px "M PLUS Rounded 1c",sans-serif;text-decoration:none;border:0;cursor:pointer;color:#fff}
+.share .x{background:#000}.share .line{background:#06c755}.share .more{background:#555}
+.share a:focus-visible,.share button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.share svg{width:18px;height:18px;fill:currentColor}
 .spin{position:fixed;bottom:16px;z-index:4;width:84px;height:84px;border-radius:50%;border:4px solid #fff;
  background:radial-gradient(circle at 35% 30%,#ff5a66,#a50c22 70%);color:#fff;font:800 13px "M PLUS Rounded 1c",sans-serif;
  box-shadow:0 6px 0 #6d0414,0 10px 20px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
@@ -117,6 +123,11 @@ details summary{cursor:pointer;font-weight:800;font-size:14px;margin-top:8px;col
   <div class="big" id="rTime">0.00秒</div>
   <div class="title" id="rTitle"></div>
   <div class="stat" id="rStat"></div>
+  <div class="share">
+    <a class="x" id="shareX" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.4l8.1-9.3L1 2h7l4.9 6.4L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg>ポスト</a>
+    <a class="line" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <button class="more" id="shareMore" hidden>その他</button>
+  </div>
   <div class="row"><button class="btn" id="againBtn">もう一回</button></div>
   <div class="row"><button class="btn sub" id="copyBtn">結果をコピー</button><button class="btn sub" id="menuBtn">称号一覧</button></div>
 </div>
@@ -557,6 +568,10 @@ function finish() {
   $('#rTitle').innerHTML = `<span class="rank">${rank}</span>${name}`;
   $('#rStat').innerHTML = `出した玉 ${outCount}個／ベスト ${best.toFixed(2)}秒` + (isNew ? '<span class="new">自己ベスト！</span>' : '');
   lastResult = `ガラポン金の玉チャレンジ：${finalT.toFixed(2)}秒で金の玉！（${outCount}個目）称号【${rank}】${name}`;
+  const url = shareUrl();
+  $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(lastResult) + '&hashtags=' + encodeURIComponent('金の玉チャレンジ') + (url ? '&url=' + encodeURIComponent(url) : '');
+  $('#shareLine').href = 'https://line.me/R/share?text=' + encodeURIComponent(lastResult + (url ? '\n' + url : ''));
+  lastResult += (url ? ' ' + url : '') + ' #金の玉チャレンジ';
   setTimeout(() => $('#resultSheet').classList.add('on'), 900);
 }
 function updSndBtn() {
@@ -569,6 +584,14 @@ $('#muteBtn').addEventListener('click', () => {
 });
 $('#startBtn').addEventListener('click', startGame);
 $('#againBtn').addEventListener('click', startGame);
+// 共有するURL：このページのURL（ローカルファイルやプレビューでは付けない）
+function shareUrl() {
+  try { const u = location.href.split('#')[0]; return /^https?:/.test(u) && !/claudeusercontent|claude\.ai/.test(u) ? u : ''; } catch (e) { return ''; }
+}
+if (navigator.share) {
+  $('#shareMore').hidden = false;
+  $('#shareMore').addEventListener('click', async () => { try { await navigator.share({text: lastResult}); } catch (e) {} });
+}
 $('#menuBtn').addEventListener('click', () => { $('#resultSheet').classList.remove('on'); $('#startSheet').classList.add('on'); state = 'title'; });
 $('#copyBtn').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(lastResult); toast('コピーしました'); } catch (e) { toast('コピーできませんでした'); }
