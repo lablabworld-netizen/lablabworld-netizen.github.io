@@ -305,19 +305,19 @@ const M2=(()=>{
 let M3=null;
 const make3D=()=>{try{
  if(!window.THREE)return null;const T=THREE,st=$('stage');
- const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+ const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
  const el=R.domElement;el.style.opacity=0;el.style.transition='opacity .6s';st.prepend(el);
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,100);
- sc.add(new T.HemisphereLight(0xfff4e8,0xd9142a,1.0));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(3,7,6);sc.add(dl);
+ sc.add(new T.HemisphereLight(0xfff4e8,0x5a0c18,.6));const dl=new T.DirectionalLight(0xffffff,1.1);dl.position.set(3,7,6);sc.add(dl);
  const rim=new T.PointLight(0xff2e63,1.0,14);rim.position.set(-3,1,-3);sc.add(rim);
- {const ec=document.createElement('canvas');ec.width=512;ec.height=256;const eg=ec.getContext('2d'),gr=eg.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,'#ffd9d9');gr.addColorStop(.5,'#c01026');gr.addColorStop(.7,'#3a0710');gr.addColorStop(1,'#0a0204');eg.fillStyle=gr;eg.fillRect(0,0,512,256);
+ {const ec=document.createElement('canvas');ec.width=512;ec.height=256;const eg=ec.getContext('2d'),gr=eg.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,'#fff1d6');gr.addColorStop(.5,'#b08850');gr.addColorStop(.65,'#5a0c18');gr.addColorStop(1,'#080405');eg.fillStyle=gr;eg.fillRect(0,0,512,256);
   eg.fillStyle='#ffffff';[60,190,330,450].forEach(x=>eg.fillRect(x,30,40,50));const et=new T.CanvasTexture(ec);et.mapping=T.EquirectangularReflectionMapping;et.encoding=T.sRGBEncoding;const pm=new T.PMREMGenerator(R);sc.environment=pm.fromEquirectangular(et).texture}
  const rig=new T.Group();sc.add(rig);
- const metal=new T.MeshStandardMaterial({color:0xe6e9ef,metalness:1,roughness:.16});const goldM=new T.MeshStandardMaterial({color:0xd9a83a,metalness:1,roughness:.22});const lacq=new T.MeshStandardMaterial({color:0x14070a,metalness:.2,roughness:.18});
+ const metal=new T.MeshStandardMaterial({color:0xe6e9ef,metalness:1,roughness:.16});const goldM=new T.MeshStandardMaterial({color:0xf0c050,metalness:1,roughness:.24});const lacq=new T.MeshStandardMaterial({color:0x070204,metalness:0,roughness:.5,envMapIntensity:.06});
  const red=goldM;
  // rotating drum
  const drum=new T.Group();rig.add(drum);
- const tube=new T.Mesh(new T.CylinderGeometry(RC,RC,LC*2,56,1,true),new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.14,metalness:.1,roughness:.04,side:T.DoubleSide,depthWrite:false}));
+ const tube=new T.Mesh(new T.CylinderGeometry(RC,RC,LC*2,56,1,true),new T.MeshStandardMaterial({color:0xffffff,transparent:true,opacity:.08,metalness:.1,roughness:.04,side:T.DoubleSide,depthWrite:false}));
  tube.rotation.z=Math.PI/2;drum.add(tube);
  for(const sx of[-1,1]){const ring=new T.Mesh(new T.TorusGeometry(RC,.09,16,72),goldM);const med=new T.Mesh(new T.CylinderGeometry(.34,.34,.06,40),goldM);med.rotation.z=Math.PI/2;med.position.x=sx*LC;drum.add(med);const ring2=new T.Mesh(new T.TorusGeometry(RC*.86,.025,8,64),goldM);ring2.rotation.y=Math.PI/2;ring2.position.x=sx*LC;drum.add(ring2);ring.rotation.y=Math.PI/2;ring.position.x=sx*LC;drum.add(ring);
   for(let q=0;q<4;q++){const sp=new T.Mesh(new T.BoxGeometry(.035,RC*2,.035),goldM);sp.position.x=sx*LC;sp.rotation.x=q*Math.PI/4;drum.add(sp)}}
@@ -327,7 +327,7 @@ const make3D=()=>{try{
  for(const sx of[-1,1]){const X=sx*(LC+.2);for(const sz of[-1,1]){const leg=new T.Mesh(new T.CylinderGeometry(.06,.07,RC+1.2,14),goldM);leg.position.set(X,-(RC+1.05)/2,sz*.37);leg.rotation.x=-sz*.6;rig.add(leg)}
   const hub=new T.Mesh(new T.CylinderGeometry(.1,.1,.12,20),metal);hub.rotation.z=Math.PI/2;hub.position.x=X;rig.add(hub)}
  const base=new T.Mesh(new T.BoxGeometry(LC*2+.9,.2,1.56),lacq);base.position.y=-RC-1.1;rig.add(base);const base2=new T.Mesh(new T.BoxGeometry(LC*2+1.5,.22,2.1),lacq);base2.position.y=-RC-1.31;rig.add(base2);
- [[LC*2+.92,1.58,-RC-1.0],[LC*2+1.52,2.12,-RC-1.2]].forEach(([w,dd,y])=>{const t=new T.Mesh(new T.BoxGeometry(w,.03,dd),goldM);t.position.y=y;rig.add(t)});
+ [[LC*2+.92,1.58,-RC-1.0],[LC*2+1.52,2.12,-RC-1.2]].forEach(([w,dd,y])=>{for(const zz of[dd/2,-dd/2]){const t=new T.Mesh(new T.BoxGeometry(w,.035,.035),goldM);t.position.set(0,y,zz);rig.add(t)}for(const xx of[w/2,-w/2]){const t=new T.Mesh(new T.BoxGeometry(.035,.035,dd),goldM);t.position.set(xx,y,0);rig.add(t)}});
  const yel=goldM,tubeM=new T.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false});
  const pipe=(a,b,r)=>{const dir=new T.Vector3().subVectors(b,a),len=dir.length(),m=new T.Mesh(new T.CylinderGeometry(r,r,len,20,1,true),tubeM);m.position.copy(a).addScaledVector(dir,.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize());rig.add(m)};
  
@@ -340,7 +340,7 @@ const make3D=()=>{try{
   g.fillStyle=BC(b.n);g.fillRect(0,0,256,128);
   g.fillStyle='#3a0610';g.font='800 52px system-ui, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(b.n,64,67);g.fillText(b.n,192,67);
   const tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=4;
-  b.mat=new T.MeshStandardMaterial({map:tx,roughness:.3,metalness:0,envMapIntensity:.5});b.m=new T.Mesh(geo,b.mat);rig.add(b.m)}
+  b.mat=new T.MeshStandardMaterial({map:tx,roughness:.35,metalness:0,envMapIntensity:.25});b.m=new T.Mesh(geo,b.mat);rig.add(b.m)}
  let om=OM_IDLE,rotY=0,drag=null,tm=0;
  const size=()=>{const W=st.clientWidth,H=st.clientHeight;if(!W)return;R.setSize(W,H,false);cam.aspect=W/H;
   const dd=W/H<.9?13:W/H<1.25?11:9.5;cam.position.set(0,1.8,dd);cam.lookAt(0,-.55,0);cam.updateProjectionMatrix()};
