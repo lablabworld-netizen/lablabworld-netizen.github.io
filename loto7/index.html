@@ -153,7 +153,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:0 0 14px;font-weight:9
 <div class="pick" id="pick"></div>
 <div class="seg"><button id="pqp">おまかせ</button><button id="pclr">クリア</button><button id="pok" style="margin-left:auto;background:#ffd23f;color:#3a0610;border:0">決定</button></div>
 </div></div>
-<p class="mute" style="margin-top:18px;font-size:12px;opacity:.75">毎回ランダムな7数字を買ったとして再現しています。1〜3等の賞金は目安です。抽選は毎回独立で、どの数字を選んでも確率は変わりません。</p>
+<p class="mute" style="margin-top:18px;font-size:12px;opacity:.75">このページは非公式のシミュレーターで、宝くじの公式(全国自治宝くじ・みずほ銀行)とは関係ありません。毎回ランダムな7数字を買ったとして再現しています。1〜3等の賞金は目安です(1等は公式の理論上の最高額7億円で計算)。抽選は毎回独立で、どの数字を選んでも確率は変わりません。</p>
 </div>
 
 <script>
@@ -161,7 +161,7 @@ h1{font-size:clamp(26px,6vw,38px);line-height:1.15;margin:0 0 14px;font-weight:9
 const N=37,PRICE=300;
 const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
 const TOTAL=C(37,7);
-const TIERS=[{n:'1等',c:1,p:600000000},{n:'2等',c:14,p:7300000},{n:'3等',c:196,p:730000},{n:'4等',c:C(7,5)*C(30,2),p:9100},{n:'5等',c:C(7,4)*C(30,3),p:1400},{n:'6等',c:C(7,3)*(2*C(28,3)+C(28,2)),p:1000}];
+const TIERS=[{n:'1等',c:1,p:700000000},{n:'2等',c:14,p:7300000},{n:'3等',c:196,p:730000},{n:'4等',c:C(7,5)*C(30,2),p:9100},{n:'5等',c:C(7,4)*C(30,3),p:1400},{n:'6等',c:C(7,3)*(2*C(28,3)+C(28,2)),p:1000}];
 const $=id=>document.getElementById(id);
 const yen=v=>(v<0?'−':'')+'¥'+Math.abs(Math.round(v)).toLocaleString('ja-JP');
 const fmt=v=>Math.round(v).toLocaleString('ja-JP');
