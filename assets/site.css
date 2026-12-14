@@ -72,3 +72,5 @@ h1+.tags{margin:0 0 12px}
 .ad-label{font-size:11px;color:var(--sub);text-align:center;margin-bottom:4px}
 
 @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+.site-head nav{display:flex;gap:16px;align-items:center}
+.site-head nav a.lang{border:1px solid #ffffff40;border-radius:999px;padding:2px 12px;color:#fff}
