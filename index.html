@@ -3,56 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ミニゲーム広場</title>
+<title>ミニゲーム広場｜スマホですぐ遊べる無料ブラウザゲーム</title>
+<meta name="description" content="スマホでもPCでも、ブラウザですぐ遊べる無料ミニゲーム集。ボウリング、ルール無用サッカー、ガラポン早出し、ロト7シミュレーターなど。インストール不要・登録不要。">
+<link rel="canonical" href="https://lablab-studio.com/">
+<meta property="og:title" content="ミニゲーム広場｜スマホですぐ遊べる無料ブラウザゲーム">
+<meta property="og:description" content="スマホでもPCでも、ブラウザですぐ遊べる無料ミニゲーム集。ボウリング、ルール無用サッカー、ガラポン早出し、ロト7シミュレーターなど。インストール不要・登録不要。">
+<meta property="og:url" content="https://lablab-studio.com/">
+<meta property="og:image" content="https://lablab-studio.com/bowling/thumb.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ミニゲーム広場">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<style>
-/* ゲームを増やすときは、下の GAMES に1行足して、同じ名前のフォルダを置くだけ */
-:root{--bg:#141a2b;--card:#1f2740;--ink:#fff;--sub:#b9c3e6;--accent:#ffd23f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "M PLUS Rounded 1c",sans-serif}
-header{padding:48px max(5vw,16px) 24px;max-width:1100px;margin:auto}
-h1{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(32px,7vw,52px);line-height:1.1;margin:0}
-h1 span{color:var(--accent)}
-header p{color:var(--sub);margin:10px 0 0}
-main{max-width:1100px;margin:auto;padding:8px max(5vw,16px) 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-a.card{display:block;background:var(--card);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s}
-a.card:hover{transform:translateY(-4px)}
-a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.thumb{aspect-ratio:4/3;background:#0c1020 center/cover no-repeat}
-.body{padding:14px 16px 18px}
-.body h2{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;margin:0 0 4px}
-.body p{margin:0;color:var(--sub);font-size:15px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tags span{background:#2b3557;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
-footer{text-align:center;color:var(--sub);font-size:13px;padding:0 16px 32px}
-@media(prefers-reduced-motion:reduce){a.card{transition:none}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
+<script async data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+<script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
 </head>
 <body>
-<header>
-  <h1>ミニゲーム<span>広場</span></h1>
-  <p>スマホでもPCでも、ブラウザですぐ遊べます。</p>
-</header>
-<main id="list"></main>
-<footer>インストール不要・無料</footer>
-<script>
-{
-// ここにゲームを追加する： dir = フォルダ名
-const GAMES=[
-  {dir:'bowling',title:'ローリング・ストライク',desc:'指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！',tags:['スマホ向け','1プレイ1分']},
-  {dir:'chaos-soccer',title:'カオスサッカー',desc:'殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！',tags:['スマホ向け','1プレイ90秒','3D']},
-  {dir:'garapon',title:'金の玉チャレンジ',desc:'中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！',tags:['スマホ向け','タイムアタック','3D']},
-  {dir:'loto7',title:'ロト7 何円で何回当たる？',desc:'金の抽選ドラムで、ロト7を好きなだけ買ってみるシミュレーター。1000万円分まとめ買いも、自分で選んだ最大50口の勝負も。',tags:['スマホ向け','シミュレーター','3D']},
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-document.getElementById('list').innerHTML=GAMES.map(g=>`
-  <a class="card" href="${esc(g.dir)}/">
-    <div class="thumb" style="background-image:url('${esc(g.dir)}/thumb.jpg')"></div>
-    <div class="body"><h2>${esc(g.title)}</h2><p>${esc(g.desc)}</p>
-      <div class="tags">${g.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
-  </a>`).join('');
-}
-</script>
+<header class="site-head"><div class="in"><a class="logo" href="">ミニゲーム<span>広場</span></a><nav><a href="#games">ゲーム一覧</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>ミニゲーム<span>広場</span></h1>
+<p>スマホでもPCでも、ブラウザですぐ遊べる無料のミニゲーム集です。インストールも登録もいりません。1回1〜2分で遊べて、結果はXやLINEでシェアできます。</p></section>
+<h2 class="sec" id="games">ゲーム一覧</h2>
+<div class="grid"><a class="card" href="bowling/"><img class="thumb" src="bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600">
+<div class="body"><h3>ローリング・ストライク</h3><p>指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！</p><div class="tags"><span>スマホ向け</span><span>1プレイ1分</span></div></div></a><a class="card" href="chaos-soccer/"><img class="thumb" src="chaos-soccer/thumb.jpg" alt="カオスサッカーの画面" loading="lazy" width="800" height="600">
+<div class="body"><h3>カオスサッカー</h3><p>殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！</p><div class="tags"><span>スマホ向け</span><span>1プレイ90秒</span><span>3D</span></div></div></a><a class="card" href="garapon/"><img class="thumb" src="garapon/thumb.jpg" alt="金の玉チャレンジの画面" loading="lazy" width="800" height="600">
+<div class="body"><h3>金の玉チャレンジ</h3><p>中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！</p><div class="tags"><span>スマホ向け</span><span>タイムアタック</span><span>3D</span></div></div></a><a class="card" href="loto7/"><img class="thumb" src="loto7/thumb.jpg" alt="ロト7 何円で何回当たる？の画面" loading="lazy" width="800" height="600">
+<div class="body"><h3>ロト7 何円で何回当たる？</h3><p>金の抽選ドラムで、ロト7を好きなだけ買ってみるシミュレーター。1000万円分まとめ買いも、自分で選んだ最大50口の勝負も。</p><div class="tags"><span>スマホ向け</span><span>シミュレーター</span><span>3D</span></div></div></a></div>
+<aside class="ad" aria-label="広告"><div class="ad-label">広告</div>
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></aside>
+<section class="text"><h2>ミニゲーム広場について</h2>
+<p>ちょっとした空き時間に、ひと笑いできるゲームを集めています。指1本で遊べるもの、運と腕前の両方がいるもの、「もし本当にやったら？」を試せるシミュレーターなど、ジャンルはいろいろ。各ゲームのページに遊び方とコツを載せているので、はじめての人も迷わず遊べます。新しいゲームも少しずつ増やしていきます。</p></section>
+</main>
+<footer class="site-foot"><nav><a href="">トップ</a><a href="about/">このサイトについて</a><a href="privacy/">プライバシーポリシー</a><a href="contact/">お問い合わせ</a></nav>
+<p>© 2026 ミニゲーム広場</p></footer>
 </body>
 </html>
