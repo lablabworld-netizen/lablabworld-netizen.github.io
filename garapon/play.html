@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:"M PLUS Rounded 1c",s
 #hud{position:fixed;top:8px;left:0;right:0;z-index:3;display:flex;justify-content:center;align-items:center;gap:10px;pointer-events:none;padding:0 10px}
 .pill{background:rgba(42,10,10,.86);color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;white-space:nowrap;border:2px solid var(--gold)}
 #time{font-family:"Dela Gothic One",sans-serif;font-size:30px;padding:4px 18px;font-variant-numeric:tabular-nums;color:var(--gold);min-width:150px;text-align:center}
-#gauge{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(240px,calc(100vw - 210px));z-index:3;pointer-events:none;text-align:center}
+#gauge{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);width:min(240px,calc(100vw - 210px));z-index:3;pointer-events:none;text-align:center}
 #gauge .lab{font-size:13px;font-weight:800;margin-bottom:4px;color:#3a1205;text-shadow:0 1px 0 #fff8}
 #gtrack{height:12px;border-radius:8px;background:rgba(42,10,10,.25);overflow:hidden;position:relative;border:2px solid rgba(42,10,10,.5)}
 #gbar{height:100%;width:0;background:linear-gradient(90deg,#4caf50,#ffc107);transition:width .08s}
@@ -82,6 +82,11 @@ details summary{cursor:pointer;font-weight:800;font-size:14px;margin-top:8px;col
 .spin.on{transform:translateY(4px);box-shadow:0 2px 0 #6d0414;background:radial-gradient(circle at 35% 30%,#ffd34d,#d99a00 70%);color:#4a2a00}
 .spin:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #spinL{left:14px}#spinR{right:14px}
+.shakeBtn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;min-width:100px;height:54px;padding:0 16px;border-radius:999px;border:3px solid #fff;
+ background:radial-gradient(circle at 35% 30%,#ffe27a,#d99a00 75%);color:#4a2a00;font:800 17px "M PLUS Rounded 1c",sans-serif;box-shadow:0 5px 0 #8a5a00,0 8px 16px rgba(0,0,0,.25);
+ cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.shakeBtn:active,.shakeBtn.on{transform:translate(-50%,3px);box-shadow:0 2px 0 #8a5a00}
+.shakeBtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #sndbar{position:fixed;top:66px;right:8px;z-index:4;display:flex;gap:6px}
 .sb{min-height:36px;border-radius:999px;border:2px solid var(--red);background:#fff;color:var(--red);font:800 13px "M PLUS Rounded 1c",sans-serif;padding:0 12px;cursor:pointer}
 .sb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -104,6 +109,7 @@ details summary{cursor:pointer;font-weight:800;font-size:14px;margin-top:8px;col
 <div id="toast"></div>
 <button class="spin" id="spinL" aria-label="左回し"><b>⟲</b>左回し</button>
 <button class="spin" id="spinR" aria-label="右回し"><b>⟳</b>右回し</button>
+<button class="shakeBtn" id="shakeBtn" aria-label="ゆらす">ゆらす</button>
 <div id="gauge"><div class="lab" id="glab">回転スピード</div><div id="gtrack"><div id="gbar"></div><i></i></div></div>
 
 <div class="sheet on" id="startSheet">
@@ -114,6 +120,7 @@ details summary{cursor:pointer;font-weight:800;font-size:14px;margin-top:8px;col
     <li><b>右回し</b>で、出口の金具が左側を上っていく時に玉を<b>1個だけ</b>すくい、板が閉じる</li>
     <li>入った玉は、穴が下を向いた時に自然に落ちる。<b>1回転で1個</b>、左回しは中に戻すだけ</li>
     <li>回しすぎると遠心力で玉が壁に張りつくので注意</li>
+    <li>玉が手前や奥の端に寄って出てこない時は、<b>ゆらす</b>ボタンで真ん中に戻そう</li>
     <li>金の玉が出るまでのタイムで称号が決まる</li>
   </ul>
   <div class="best" id="bestLine">ベスト：まだ記録なし</div>
@@ -437,6 +444,20 @@ function land(b) {
   if (b.type === 'gold') finish();
 }
 
+/* ---------- ゆらす ---------- */
+// 中の玉をはね上げて、奥行きの真ん中へ寄せる（出口の金具は真ん中にしかないので、端に残った玉を戻すため）
+let shakeT = 0, shakeCD = 0;
+function shakeDrum() {
+  if (state !== 'play' || shakeCD > 0) return false;
+  shakeCD = 0.6; shakeT = 0.35;
+  for (const b of balls) {
+    if (b.state !== 'in') continue;
+    b.v.y += 2.5 + Math.random()*2;
+    b.v.x += (Math.random() - 0.5)*3;
+    b.v.z += -b.p.z*7 + (Math.random() - 0.5)*2.4;
+  }
+  return true;
+}
 /* ---------- 操作 ---------- */
 const cvs = renderer.domElement;
 let lastAng = 0;
@@ -462,8 +483,15 @@ cvs.addEventListener('pointerup', endDrag); cvs.addEventListener('pointercancel'
 addEventListener('keydown', e => {
   if (['ArrowLeft','a','A'].includes(e.key)) keyDir = 1;
   if (['ArrowRight','d','D'].includes(e.key)) keyDir = -1;
+  if (['ArrowUp','ArrowDown','w','W','s','S'].includes(e.key) && !e.repeat && shakeDrum()) rattle();
   if (e.key === ' ' && (state === 'title' || state === 'result')) { e.preventDefault(); startGame(); }
 });
+{
+  const el = $('#shakeBtn');
+  el.addEventListener('pointerdown', e => { e.preventDefault(); initAudio(); el.classList.add('on'); if (shakeDrum()) rattle(); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) el.addEventListener(ev, () => el.classList.remove('on'));
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
 for (const [id, dir] of [['#spinL', 1], ['#spinR', -1]]) {
   const el = $(id);
   const on = e => { e.preventDefault(); initAudio(); try { el.setPointerCapture(e.pointerId); } catch (_) {} keyDir = dir; el.classList.add('on'); };
@@ -499,6 +527,15 @@ function clack(s, hi) {
   const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2200 + Math.random()*2800; f.Q.value = 5;
   const g = ac.createGain(); g.gain.setValueAtTime(Math.min(0.22, s*0.045)*gate, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
   src.connect(f).connect(g).connect(master); src.start(now); src.stop(now + 0.08);
+}
+function rattle() {
+  if (!ac || muted) return; const now = ac.currentTime;
+  for (let k = 0; k < 7; k++) {
+    const t = now + k*0.035 + Math.random()*0.015, src = ac.createBufferSource(); src.buffer = noiseBuf;
+    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1800 + Math.random()*3000; f.Q.value = 4;
+    const g = ac.createGain(); g.gain.setValueAtTime(0.16, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + 0.08);
+  }
 }
 function makeGrains() {}
 function flushHits() {}
@@ -609,6 +646,8 @@ function loop(t) {
   while (acc >= DT) { step(DT); acc -= DT; }
   flushHits(fdt);
   drum.rotation.z = theta;
+  shakeCD = Math.max(0, shakeCD - fdt); shakeT = Math.max(0, shakeT - fdt);
+  { const k = shakeT/0.35; drum.position.x = Math.sin(t*0.09)*0.02*k; drum.position.y = Math.cos(t*0.13)*0.015*k; }
   flapPivot.rotation.z = -Math.sign(MOUTH)*(Math.PI/2 + psi);
   for (const b of balls) {
     if (b.state === 'tray' && b.slot) {
