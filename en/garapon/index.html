@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261215">
+<link rel="stylesheet" href="/assets/site.css?v=20261217">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -30,8 +30,8 @@
 <main class="wrap">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span>›</span>Golden Ball Challenge</nav>
 <h1>Golden Ball Challenge</h1>
-<div class="tags"><span>Mobile-friendly</span><span>Time attack</span><span>3D</span></div>
-<div class="frame" id="frame">
+<div class="title-row"><div class="tags"><span>Mobile-friendly</span><span>Time attack</span><span>3D</span></div><button class="fav fav-lg" type="button" data-game="garapon" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="garapon"></span></div>
+<div class="frame" id="frame" data-game="garapon">
  <div class="cover" id="cover" style="background-image:url('/garapon/thumb.jpg')"><button class="play" id="playBtn">▶ PLAY</button></div>
 </div>
 <p class="below">↓ How to play and tips below</p>
@@ -42,16 +42,20 @@
 
 <section class="text"><h2>Tips</h2><ul class="tips"><li>Seeing inside is the whole trick. Use left spins to bring the gold ball near the exit box, then spin right to send it out.</li><li>Spin too fast and the balls stick to the walls. If the gauge at the bottom turns red, slow down.</li><li>Only one ball comes out per turn, so when the gold ball is far away, remixing with left spins can be faster.</li><li>The exit box only covers the middle of the drum&#x27;s depth. When few balls are left and the gold one sits at an end, shaking beats spinning.</li></ul>
 <h2>Balls and titles</h2><p>60 white (consolation), 32 green (4th), 16 blue (3rd), 8 red (2nd), 3 silver (1st) and 1 gold (grand prize): 120 in total. Titles range over 7 ranks, from God of the Drum (S+, under 8 seconds) to Tissue Collector (E, over 90 seconds).</p></section>
-<section><h2 class="sec">More games</h2><div class="grid"><a class="card" href="/en/bowling/"><img class="thumb" src="/bowling/thumb.jpg" alt="Rolling Strike screenshot" loading="lazy" width="800" height="600">
-<div class="body"><h3>Rolling Strike</h3><p>Drag left and right to knock down pins in an endless bowling lane. At the end, every pin you collected gets smashed at once!</p><div class="tags"><span>Mobile-friendly</span><span>1-minute rounds</span></div></div></a><a class="card" href="/en/chaos-soccer/"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="Chaos Soccer screenshot" loading="lazy" width="800" height="600">
-<div class="body"><h3>Chaos Soccer</h3><p>Punching OK, handballs OK, and you can even move the goals. Soccer with no referee and no rules. Time stops, the pitch freezes, anything goes!</p><div class="tags"><span>Mobile-friendly</span><span>90-second matches</span><span>3D</span></div></div></a><a class="card" href="/en/loto7/"><img class="thumb" src="/loto7/thumb.jpg" alt="Loto 7: How Many Wins Does Your Money Buy? screenshot" loading="lazy" width="800" height="600">
-<div class="body"><h3>Loto 7: How Many Wins Does Your Money Buy?</h3><p>Buy as many tickets as you like for Loto 7, a Japanese lottery, on a golden draw machine. Spend ¥10 million in one go, or pick up to 50 tickets yourself.</p><div class="tags"><span>Mobile-friendly</span><span>Simulator</span><span>3D</span></div></div></a></div></section>
+<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="bowling"><a class="card-link" href="/en/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="Rolling Strike screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>Rolling Strike</h3><p>Drag left and right to knock down pins in an endless bowling lane. At the end, every pin you collected gets smashed at once!</p><div class="tags"><span>Mobile-friendly</span><span>1-minute rounds</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="bowling" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="bowling"></span></div></div><div class="card" data-game="chaos-soccer"><a class="card-link" href="/en/chaos-soccer/"><span class="thumbwrap"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="Chaos Soccer screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>Chaos Soccer</h3><p>Punching OK, handballs OK, and you can even move the goals. Soccer with no referee and no rules. Time stops, the pitch freezes, anything goes!</p><div class="tags"><span>Mobile-friendly</span><span>90-second matches</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="chaos-soccer" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="chaos-soccer"></span></div></div><div class="card" data-game="loto7"><a class="card-link" href="/en/loto7/"><span class="thumbwrap"><img class="thumb" src="/loto7/thumb.jpg" alt="Loto 7: How Many Wins Does Your Money Buy? screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>Loto 7: How Many Wins Does Your Money Buy?</h3><p>Buy as many tickets as you like for Loto 7, a Japanese lottery, on a golden draw machine. Spend ¥10 million in one go, or pick up to 50 tickets yourself.</p><div class="tags"><span>Mobile-friendly</span><span>Simulator</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="loto7" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="loto7"></span></div></div></div></section>
 <p class="back"><a href="/en/">← Back to Mini Game Plaza</a></p>
 </main>
 <script>
 {const cover=document.getElementById('cover'),btn=document.getElementById('playBtn'),box=document.getElementById('frame');
 let started=false;
 function load(){if(started)return;started=true;
+ try{window.LL&&LL.played(box.dataset.game)}catch(e){}
  const f=document.createElement('iframe');f.src='/garapon/play-en.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
  box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});}
 btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='Loading…';
@@ -62,5 +66,6 @@ btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='Loading…'
 </script>
 <footer class="site-foot"><nav><a href="/en/">Home</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/contact/">Contact</a></nav>
 <p>© 2026 Mini Game Plaza</p></footer>
+<script src="/assets/site.js?v=20261217"></script>
 </body>
 </html>

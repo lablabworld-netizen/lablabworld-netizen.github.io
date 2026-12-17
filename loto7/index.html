@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261215">
+<link rel="stylesheet" href="/assets/site.css?v=20261217">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -30,8 +30,8 @@
 <main class="wrap">
 <nav class="crumb" aria-label="パンくずリスト"><a href="/">トップ</a><span>›</span>ロト7 何円で何回当たる？</nav>
 <h1>ロト7 何円で何回当たる？</h1>
-<div class="tags"><span>スマホ向け</span><span>シミュレーター</span><span>3D</span></div>
-<div class="frame" id="frame">
+<div class="title-row"><div class="tags"><span>スマホ向け</span><span>シミュレーター</span><span>3D</span></div><button class="fav fav-lg" type="button" data-game="loto7" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="loto7"></span></div>
+<div class="frame" id="frame" data-game="loto7">
  <div class="cover" id="cover" style="background-image:url('/loto7/thumb.jpg')"><button class="play" id="playBtn">▶ あそぶ</button></div>
 </div>
 <p class="below">↓ 遊び方とコツはこの下</p>
@@ -42,16 +42,20 @@
 
 <section class="text"><h2>コツ</h2><ul class="tips"><li>1等（7個すべて一致）の確率は約1,030万分の1。1,000万円分買っても、1等が出ないことのほうがずっと多いです。</li><li>このシミュレーターの賞金で計算すると、平均して戻ってくるのは使った金額の5割弱です。何度か試すと、回収率がだいたい40〜50%に落ち着くのがわかります。</li><li>どの数字を選んでも当たる確率は同じです。誕生日や連番にしても、有利にも不利にもなりません。</li></ul>
 <h2>等級と当選確率</h2><p>1等＝本数字7個一致（約1,030万分の1）、2等＝6個＋ボーナス1個（約74万分の1）、3等＝6個（約5.3万分の1）、4等＝5個（約1,127分の1）、5等＝4個（約73分の1）、6等＝3個＋ボーナス1個以上（約42分の1）。賞金は目安で、1等は理論上の最高額7億円で計算しています。<br><small>このページは非公式のシミュレーターで、宝くじの公式（全国自治宝くじ・みずほ銀行）とは関係ありません。</small></p></section>
-<section><h2 class="sec">ほかのゲームも遊ぶ</h2><div class="grid"><a class="card" href="/bowling/"><img class="thumb" src="/bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>ローリング・ストライク</h3><p>指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！</p><div class="tags"><span>スマホ向け</span><span>1プレイ1分</span></div></div></a><a class="card" href="/chaos-soccer/"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="カオスサッカーの画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>カオスサッカー</h3><p>殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！</p><div class="tags"><span>スマホ向け</span><span>1プレイ90秒</span><span>3D</span></div></div></a><a class="card" href="/garapon/"><img class="thumb" src="/garapon/thumb.jpg" alt="金の玉チャレンジの画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>金の玉チャレンジ</h3><p>中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！</p><div class="tags"><span>スマホ向け</span><span>タイムアタック</span><span>3D</span></div></div></a></div></section>
+<section><h2 class="sec">ほかのゲームも遊ぶ</h2><div class="grid"><div class="card" data-game="bowling"><a class="card-link" href="/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>ローリング・ストライク</h3><p>指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！</p><div class="tags"><span>スマホ向け</span><span>1プレイ1分</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="bowling" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="bowling"></span></div></div><div class="card" data-game="chaos-soccer"><a class="card-link" href="/chaos-soccer/"><span class="thumbwrap"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="カオスサッカーの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>カオスサッカー</h3><p>殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！</p><div class="tags"><span>スマホ向け</span><span>1プレイ90秒</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="chaos-soccer" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="chaos-soccer"></span></div></div><div class="card" data-game="garapon"><a class="card-link" href="/garapon/"><span class="thumbwrap"><img class="thumb" src="/garapon/thumb.jpg" alt="金の玉チャレンジの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>金の玉チャレンジ</h3><p>中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！</p><div class="tags"><span>スマホ向け</span><span>タイムアタック</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="garapon" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="garapon"></span></div></div></div></section>
 <p class="back"><a href="/">← ミニゲーム広場のトップへ</a></p>
 </main>
 <script>
 {const cover=document.getElementById('cover'),btn=document.getElementById('playBtn'),box=document.getElementById('frame');
 let started=false;
 function load(){if(started)return;started=true;
+ try{window.LL&&LL.played(box.dataset.game)}catch(e){}
  const f=document.createElement('iframe');f.src='/loto7/play.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
  box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});}
 btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='読み込み中…';
@@ -62,5 +66,6 @@ btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='読み込�
 </script>
 <footer class="site-foot"><nav><a href="/">トップ</a><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
 <p>© 2026 ミニゲーム広場</p></footer>
+<script src="/assets/site.js?v=20261217"></script>
 </body>
 </html>

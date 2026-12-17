@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261215">
+<link rel="stylesheet" href="/assets/site.css?v=20261217">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -30,17 +30,24 @@
 <main class="wrap">
 <section class="hero"><h1>ミニゲーム<span>広場</span></h1>
 <p>スマホでもPCでも、ブラウザですぐ遊べる無料のミニゲーム集です。インストールも登録もいりません。1回1〜2分で遊べて、結果はXやLINEでシェアできます。</p></section>
-<h2 class="sec" id="games">ゲーム一覧</h2>
-<div class="grid"><a class="card" href="/bowling/"><img class="thumb" src="/bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>ローリング・ストライク</h3><p>指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！</p><div class="tags"><span>スマホ向け</span><span>1プレイ1分</span></div></div></a><a class="card" href="/chaos-soccer/"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="カオスサッカーの画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>カオスサッカー</h3><p>殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！</p><div class="tags"><span>スマホ向け</span><span>1プレイ90秒</span><span>3D</span></div></div></a><a class="card" href="/garapon/"><img class="thumb" src="/garapon/thumb.jpg" alt="金の玉チャレンジの画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>金の玉チャレンジ</h3><p>中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！</p><div class="tags"><span>スマホ向け</span><span>タイムアタック</span><span>3D</span></div></div></a><a class="card" href="/loto7/"><img class="thumb" src="/loto7/thumb.jpg" alt="ロト7 何円で何回当たる？の画面" loading="lazy" width="800" height="600">
-<div class="body"><h3>ロト7 何円で何回当たる？</h3><p>金の抽選ドラムで、ロト7を好きなだけ買ってみるシミュレーター。1000万円分まとめ買いも、自分で選んだ最大50口の勝負も。</p><div class="tags"><span>スマホ向け</span><span>シミュレーター</span><span>3D</span></div></div></a></div>
+<section id="recent" class="recent" hidden><h2 class="sec">最近遊んだ</h2><div class="recent-row"></div></section>
+<div class="list-head"><h2 class="sec" id="games">ゲーム一覧</h2><div class="chips" role="group" aria-label="表示するゲーム"><button type="button" data-filter="all" aria-pressed="true">すべて</button><button type="button" data-filter="fav" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>お気に入り</button></div></div>
+<div class="grid" id="games-grid"><div class="card" data-game="bowling"><a class="card-link" href="/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>ローリング・ストライク</h3><p>指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！</p><div class="tags"><span>スマホ向け</span><span>1プレイ1分</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="bowling" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="bowling"></span></div></div><div class="card" data-game="chaos-soccer"><a class="card-link" href="/chaos-soccer/"><span class="thumbwrap"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="カオスサッカーの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>カオスサッカー</h3><p>殴ってOK・ハンドOK・ゴールも動かせる。審判なしのルール無用サッカー。時が止まったりピッチが凍ったり、何でもあり！</p><div class="tags"><span>スマホ向け</span><span>1プレイ90秒</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="chaos-soccer" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="chaos-soccer"></span></div></div><div class="card" data-game="garapon"><a class="card-link" href="/garapon/"><span class="thumbwrap"><img class="thumb" src="/garapon/thumb.jpg" alt="金の玉チャレンジの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>金の玉チャレンジ</h3><p>中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！</p><div class="tags"><span>スマホ向け</span><span>タイムアタック</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="garapon" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="garapon"></span></div></div><div class="card" data-game="loto7"><a class="card-link" href="/loto7/"><span class="thumbwrap"><img class="thumb" src="/loto7/thumb.jpg" alt="ロト7 何円で何回当たる？の画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>ロト7 何円で何回当たる？</h3><p>金の抽選ドラムで、ロト7を好きなだけ買ってみるシミュレーター。1000万円分まとめ買いも、自分で選んだ最大50口の勝負も。</p><div class="tags"><span>スマホ向け</span><span>シミュレーター</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="loto7" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="loto7"></span></div></div></div>
+<p class="fav-empty mute" hidden>☆を押したゲームがここに並びます。</p>
 
 <section class="text"><h2>ミニゲーム広場について</h2>
 <p>ちょっとした空き時間に、ひと笑いできるゲームを集めています。指1本で遊べるもの、運と腕前の両方がいるもの、「もし本当にやったら？」を試せるシミュレーターなど、ジャンルはいろいろ。各ゲームのページに遊び方とコツを載せているので、はじめての人も迷わず遊べます。新しいゲームも少しずつ増やしていきます。</p></section>
 </main>
 <footer class="site-foot"><nav><a href="/">トップ</a><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
 <p>© 2026 ミニゲーム広場</p></footer>
+<script src="/assets/site.js?v=20261217"></script>
 </body>
 </html>
