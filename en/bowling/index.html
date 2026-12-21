@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261221">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -32,9 +32,10 @@
 <h1>Rolling Strike</h1>
 <div class="title-row"><div class="tags"><span>Mobile-friendly</span><span>1-minute rounds</span></div><button class="fav fav-lg" type="button" data-game="bowling" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="bowling"></span></div>
 <div class="frame" id="frame" data-game="bowling">
+ <div class="fs-bar"><span>Rolling Strike</span><button class="fs-close" id="fsClose" type="button">✕ Exit</button></div>
  <div class="cover" id="cover" style="background-image:url('/bowling/thumb.jpg')"><button class="play" id="playBtn">▶ PLAY</button></div>
 </div>
-<p class="below">↓ How to play and tips below</p>
+<div class="frame-bar"><button class="fs-open" id="fsOpen" type="button" hidden>⛶ Play fullscreen</button><p class="below">↓ How to play and tips below</p></div>
 <section class="text"><p class="lead">The ball never stops rolling down an endless bowling lane. Steer it to knock down pins, dodge walls and fly over them on jump ramps. When you finally hit a wall, the game ends with a Finale where every pin you collected is lined up for one huge strike.</p>
 <h2>How to play</h2><ol class="steps"><li>Tap the screen to start. The ball rolls forward on its own.</li><li>Drag left and right to steer and knock down pins. Clearing a full set of 10 is a <b>Strike (+10)</b>; clearing a smaller group is a <b>Nice (+3)</b>.</li><li>Each pin you hit makes the ball bigger and fills your power gauge. At <b>full power</b> you can smash red walls (+5).</li><li>Roll onto a yellow <b>jump ramp</b> to fly over walls. Knock down pins on landing for a +5 landing bonus.</li><li>Hit a wall and it's a gutter. The <b>Finale</b> then lines up the pins you collected (up to 500). Knock them all down for a +50 perfect bonus.</li></ol>
 <h2>Controls</h2><table class="ctr"><tr><th>Phone</th><td>Drag left and right on the screen</td></tr><tr><th>Computer</th><td>Drag with the mouse, or use the ← → keys (Space to start)</td></tr></table>
@@ -42,7 +43,9 @@
 
 <section class="text"><h2>Tips</h2><ul class="tips"><li>Spot the gap in each wall early and drift toward it slowly. Big last-second moves tend to overshoot.</li><li>At full power, aim straight at the middle of a wall to smash it for points. Smashing a wall shrinks the ball back to normal.</li><li>After one minute, walls start coming in pairs and purple moving walls appear. Later in a run, survival matters more than points.</li><li>Your Finale score depends on how many pins you collected, so the longer you roll, the bigger the ending.</li></ul>
 <h2>Title collection</h2><p>There are 15 titles based on your score, plus special titles for feats like 5 strikes, smashing 3 walls or rolling for 60+ seconds. 31 titles in total, saved in your browser.</p></section>
-<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="chaos-soccer"><a class="card-link" href="/en/chaos-soccer/"><span class="thumbwrap"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="Chaos Soccer screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="buttobi-giin" data-added="2026-12-21"><a class="card-link" href="/en/buttobi-giin/"><span class="thumbwrap"><img class="thumb" src="/buttobi-giin/thumb.jpg" alt="Launch the Lawmaker (Japanese) screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>Launch the Lawmaker (Japanese)</h3><p>Spot the slacking lawmakers in a 3D parliament, drag them outside and launch them with a giant fist. A home-run derby for distance. (Japanese text)</p><div class="tags"><span>Mobile-friendly</span><span>3-minute games</span><span>Japanese only</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="buttobi-giin" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="buttobi-giin"></span></div></div><div class="card" data-game="chaos-soccer"><a class="card-link" href="/en/chaos-soccer/"><span class="thumbwrap"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="Chaos Soccer screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>Chaos Soccer</h3><p>Punching OK, handballs OK, and you can even move the goals. Soccer with no referee and no rules. Time stops, the pitch freezes, anything goes!</p><div class="tags"><span>Mobile-friendly</span><span>90-second matches</span><span>3D</span></div></div></a>
 <div class="meta"><button class="fav" type="button" data-game="chaos-soccer" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="chaos-soccer"></span></div></div><div class="card" data-game="garapon"><a class="card-link" href="/en/garapon/"><span class="thumbwrap"><img class="thumb" src="/garapon/thumb.jpg" alt="Golden Ball Challenge screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>Golden Ball Challenge</h3><p>Spin a see-through 3D lottery drum and see how fast you can get the one golden ball out. Aim your spins and earn a title!</p><div class="tags"><span>Mobile-friendly</span><span>Time attack</span><span>3D</span></div></div></a>
@@ -57,7 +60,20 @@ let started=false;
 function load(){if(started)return;started=true;
  try{window.LL&&LL.played(box.dataset.game)}catch(e){}
  const f=document.createElement('iframe');f.src='/bowling/play-en.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
- box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});}
+ box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});
+ document.getElementById('fsOpen').hidden=false;}
+// 全画面：使える端末は本物の全画面、iPhoneなどは画面いっぱいに広げる
+const root=document.documentElement;
+function focusGame(){const f=box.querySelector('iframe');if(f)setTimeout(()=>{try{f.focus()}catch(e){}},50)}
+function enterFs(){box.classList.add('fs');root.classList.add('fs-lock');
+ if(document.fullscreenEnabled&&box.requestFullscreen){box.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
+ focusGame()}
+function exitFs(){box.classList.remove('fs');root.classList.remove('fs-lock');
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+ focusGame()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&box.classList.contains('fs'))exitFs()});
+document.getElementById('fsOpen').addEventListener('click',enterFs);
+document.getElementById('fsClose').addEventListener('click',exitFs);
 btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='Loading…';
  // 広告が出ない環境（広告ブロッカー等）でも3秒で必ず始める
  const fb=setTimeout(load,3000);
@@ -66,6 +82,6 @@ btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='Loading…'
 </script>
 <footer class="site-foot"><nav><a href="/en/">Home</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/contact/">Contact</a></nav>
 <p>© 2026 Mini Game Plaza</p></footer>
-<script src="/assets/site.js?v=20261218"></script>
+<script src="/assets/site.js?v=20261221"></script>
 </body>
 </html>

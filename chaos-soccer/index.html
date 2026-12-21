@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261218">
+<link rel="stylesheet" href="/assets/site.css?v=20261221">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -32,9 +32,10 @@
 <h1>カオスサッカー</h1>
 <div class="title-row"><div class="tags"><span>スマホ向け</span><span>1プレイ90秒</span><span>3D</span></div><button class="fav fav-lg" type="button" data-game="chaos-soccer" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="chaos-soccer"></span></div>
 <div class="frame" id="frame" data-game="chaos-soccer">
+ <div class="fs-bar"><span>カオスサッカー</span><button class="fs-close" id="fsClose" type="button">✕ 閉じる</button></div>
  <div class="cover" id="cover" style="background-image:url('/chaos-soccer/thumb.jpg')"><button class="play" id="playBtn">▶ あそぶ</button></div>
 </div>
-<p class="below">↓ 遊び方とコツはこの下</p>
+<div class="frame-bar"><button class="fs-open" id="fsOpen" type="button" hidden>⛶ 全画面で遊ぶ</button><p class="below">↓ 遊び方とコツはこの下</p></div>
 <section class="text"><p class="lead">審判が帰ってしまったスタジアムで、ルール無用のサッカー。パンチもタックルもハンドも全部OK、ゴールそのものを蹴って動かすこともできます。試合中は数秒ごとにボールが増えたり、ピッチが凍ったり、時間が止まったりと、何かが起こります。</p>
 <h2>遊び方</h2><ol class="steps"><li>「キックオフ」を押すと90秒の試合が始まります。あなたは青チーム。黄色い矢印が指す<b>赤いゴール</b>にボールを入れれば得点です。</li><li>画面をドラッグすると、その方向に走ります。ボールに触れると足に吸い付きます。</li><li><b>キック</b>で蹴る、<b>つかむ</b>で手に持つ（持ったまま押すと投げる）、<b>パンチ</b>で殴る、<b>スライディング</b>で体当たり。</li><li>HPが0になった選手はKO。4秒後に復活します。あなたがKOされても同じです。</li><li>試合終了時のスコアや、KOした人数・吹っ飛ばした距離などで称号が決まります。</li></ol>
 <h2>操作方法</h2><table class="ctr"><tr><th>スマホ</th><td>画面ドラッグで移動、右下の丸ボタンで行動（左上のボタンで左手用に切り替え）</td></tr><tr><th>パソコン</th><td>WASD／矢印キーで移動、J・スペース＝キック、K＝つかむ、L＝スライディング、U・P＝パンチ</td></tr></table>
@@ -42,7 +43,9 @@
 
 <section class="text"><h2>コツ</h2><ul class="tips"><li>相手がボールを持っていたら、まずパンチ。当たると相手が吹っ飛んでボールを落とします。</li><li>敵ゴールの前で取られそうなら、ゴールそのものを蹴って自分の近くに寄せるのもアリです。</li><li>「時が止まった！」の間は自分だけ動けます。吹っ飛んでいる相手を何度も殴ると、時間が動き出した瞬間にまとめて飛んでいきます。</li><li>ピッチが凍ると急に止まれません。早めに手を離して、滑りながら方向を合わせましょう。</li></ul>
 <h2>ランダムイベント</h2><p>ボールが3個に増える、あなたが巨大化する、敵GKが居眠りする、味方や敵が乱入する、ピッチが凍る、時間が止まる、の6種類。何が起こるかは毎回ランダムです。</p></section>
-<section><h2 class="sec">ほかのゲームも遊ぶ</h2><div class="grid"><div class="card" data-game="bowling"><a class="card-link" href="/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<section><h2 class="sec">ほかのゲームも遊ぶ</h2><div class="grid"><div class="card" data-game="buttobi-giin" data-added="2026-12-21"><a class="card-link" href="/buttobi-giin/"><span class="thumbwrap"><img class="thumb" src="/buttobi-giin/thumb.jpg" alt="ぶっとび議員の画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>ぶっとび議員</h3><p>議場でサボる議員を見つけて、外へ連れ出して巨大な拳でぶっ飛ばす！飛距離で競う3Dホームランコンテスト。</p><div class="tags"><span>スマホ向け</span><span>1プレイ3分</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="buttobi-giin" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="buttobi-giin"></span></div></div><div class="card" data-game="bowling"><a class="card-link" href="/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="ローリング・ストライクの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>ローリング・ストライク</h3><p>指で左右に動かして、ピンをなぎ倒すボウリングゲーム。最後は集めたピンを一気にドーン！</p><div class="tags"><span>スマホ向け</span><span>1プレイ1分</span></div></div></a>
 <div class="meta"><button class="fav" type="button" data-game="bowling" aria-pressed="false" aria-label="お気に入りに追加"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="bowling"></span></div></div><div class="card" data-game="garapon"><a class="card-link" href="/garapon/"><span class="thumbwrap"><img class="thumb" src="/garapon/thumb.jpg" alt="金の玉チャレンジの画面" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>金の玉チャレンジ</h3><p>中が透けて見える3Dガラポンを回して、金の玉を何秒で出せるか勝負。狙って回して称号をゲット！</p><div class="tags"><span>スマホ向け</span><span>タイムアタック</span><span>3D</span></div></div></a>
@@ -57,7 +60,20 @@ let started=false;
 function load(){if(started)return;started=true;
  try{window.LL&&LL.played(box.dataset.game)}catch(e){}
  const f=document.createElement('iframe');f.src='/chaos-soccer/play.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
- box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});}
+ box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});
+ document.getElementById('fsOpen').hidden=false;}
+// 全画面：使える端末は本物の全画面、iPhoneなどは画面いっぱいに広げる
+const root=document.documentElement;
+function focusGame(){const f=box.querySelector('iframe');if(f)setTimeout(()=>{try{f.focus()}catch(e){}},50)}
+function enterFs(){box.classList.add('fs');root.classList.add('fs-lock');
+ if(document.fullscreenEnabled&&box.requestFullscreen){box.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
+ focusGame()}
+function exitFs(){box.classList.remove('fs');root.classList.remove('fs-lock');
+ if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+ focusGame()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&box.classList.contains('fs'))exitFs()});
+document.getElementById('fsOpen').addEventListener('click',enterFs);
+document.getElementById('fsClose').addEventListener('click',exitFs);
 btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='読み込み中…';
  // 広告が出ない環境（広告ブロッカー等）でも3秒で必ず始める
  const fb=setTimeout(load,3000);
@@ -66,6 +82,6 @@ btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='読み込�
 </script>
 <footer class="site-foot"><nav><a href="/">トップ</a><a href="/about/">このサイトについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
 <p>© 2026 ミニゲーム広場</p></footer>
-<script src="/assets/site.js?v=20261218"></script>
+<script src="/assets/site.js?v=20261221"></script>
 </body>
 </html>
