@@ -16,10 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mini Game Plaza">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@konnya_caramel">
+<meta name="twitter:creator" content="@konnya_caramel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221">
+<link rel="stylesheet" href="/assets/site.css?v=20261223b">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -43,7 +45,9 @@
 
 <section class="text"><h2>Tips</h2><ul class="tips"><li>If an opponent has the ball, punch first. They go flying and drop it.</li><li>About to lose the ball in front of the enemy goal? Kick the goal itself closer to you.</li><li>When time stops, only you can move. Hit a flying opponent again and again, and all those hits land at once when time resumes.</li><li>On a frozen pitch you can&#x27;t stop quickly. Let go early and steer while you slide.</li></ul>
 <h2>Random events</h2><p>Six kinds: three balls at once, you turn giant, the enemy keeper falls asleep, a teammate or an opponent joins, the pitch freezes, or time stops. What happens is random every match.</p></section>
-<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="buttobi-giin" data-added="2026-12-21"><a class="card-link" href="/en/buttobi-giin/"><span class="thumbwrap"><img class="thumb" src="/buttobi-giin/thumb.jpg" alt="Launch the Lawmaker (Japanese) screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="yukidama" data-added="2026-12-23"><a class="card-link" href="/en/yukidama/"><span class="thumbwrap"><img class="thumb" src="/yukidama/thumb.jpg" alt="Goro Goro Snowball screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>Goro Goro Snowball</h3><p>Roll a snowball, recruit a crew from mountain cabins and push it down to the village square. The bigger it gets, the more hands you need. A 3D strategy game.</p><div class="tags"><span>Phone &amp; PC</span><span>6–12 min</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="yukidama" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="yukidama"></span></div></div><div class="card" data-game="buttobi-giin" data-added="2026-12-21"><a class="card-link" href="/en/buttobi-giin/"><span class="thumbwrap"><img class="thumb" src="/buttobi-giin/thumb.jpg" alt="Launch the Lawmaker (Japanese) screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>Launch the Lawmaker (Japanese)</h3><p>Spot the slacking lawmakers in a 3D parliament, drag them outside and launch them with a giant fist. A home-run derby for distance. (Japanese text)</p><div class="tags"><span>Mobile-friendly</span><span>3-minute games</span><span>Japanese only</span></div></div></a>
 <div class="meta"><button class="fav" type="button" data-game="buttobi-giin" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="buttobi-giin"></span></div></div><div class="card" data-game="bowling"><a class="card-link" href="/en/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="Rolling Strike screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>Rolling Strike</h3><p>Drag left and right to knock down pins in an endless bowling lane. At the end, every pin you collected gets smashed at once!</p><div class="tags"><span>Mobile-friendly</span><span>1-minute rounds</span></div></div></a>
@@ -59,6 +63,7 @@
 let started=false;
 function load(){if(started)return;started=true;
  try{window.LL&&LL.played(box.dataset.game)}catch(e){}
+ 
  const f=document.createElement('iframe');f.src='/chaos-soccer/play-en.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
  box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});
  document.getElementById('fsOpen').hidden=false;}
@@ -80,8 +85,9 @@ btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='Loading…'
  adBreak({type:'start',name:'game_start',beforeAd:()=>clearTimeout(fb),adBreakDone:()=>{clearTimeout(fb);load()}});
 });}
 </script>
-<footer class="site-foot"><nav><a href="/en/">Home</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/contact/">Contact</a></nav>
+<footer class="site-foot"><nav><a href="/en/">Home</a><a href="/en/news/">News</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/contact/">Contact</a></nav>
+<p class="x-link"><a href="https://x.com/konnya_caramel" target="_blank" rel="noopener me"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.4l8.1-9.3L1 2h7l4.9 6.4L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg> @konnya_caramel</a></p>
 <p>© 2026 Mini Game Plaza</p></footer>
-<script src="/assets/site.js?v=20261221"></script>
+<script src="/assets/site.js?v=20261223b"></script>
 </body>
 </html>

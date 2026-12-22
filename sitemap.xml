@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 <url><loc>https://lablab-studio.com/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/"/></url>
 <url><loc>https://lablab-studio.com/en/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/"/></url>
+<url><loc>https://lablab-studio.com/yukidama/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/yukidama/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/yukidama/"/></url>
+<url><loc>https://lablab-studio.com/en/yukidama/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/yukidama/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/yukidama/"/></url>
 <url><loc>https://lablab-studio.com/buttobi-giin/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/buttobi-giin/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/buttobi-giin/"/></url>
 <url><loc>https://lablab-studio.com/en/buttobi-giin/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/buttobi-giin/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/buttobi-giin/"/></url>
 <url><loc>https://lablab-studio.com/bowling/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/bowling/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/bowling/"/></url>
@@ -12,10 +14,19 @@
 <url><loc>https://lablab-studio.com/en/garapon/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/garapon/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/garapon/"/></url>
 <url><loc>https://lablab-studio.com/loto7/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/loto7/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/loto7/"/></url>
 <url><loc>https://lablab-studio.com/en/loto7/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/loto7/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/loto7/"/></url>
+<url><loc>https://lablab-studio.com/news/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/news/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/news/"/></url>
+<url><loc>https://lablab-studio.com/en/news/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/news/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/news/"/></url>
 <url><loc>https://lablab-studio.com/about/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/about/"/></url>
 <url><loc>https://lablab-studio.com/en/about/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/about/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/about/"/></url>
 <url><loc>https://lablab-studio.com/privacy/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/privacy/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/privacy/"/></url>
 <url><loc>https://lablab-studio.com/en/privacy/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/privacy/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/privacy/"/></url>
 <url><loc>https://lablab-studio.com/contact/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/contact/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/contact/"/></url>
 <url><loc>https://lablab-studio.com/en/contact/</loc><xhtml:link rel="alternate" hreflang="ja" href="https://lablab-studio.com/contact/"/><xhtml:link rel="alternate" hreflang="en" href="https://lablab-studio.com/en/contact/"/></url>
+<url><loc>https://lablab-studio.com/guide/</loc></url>
+<url><loc>https://lablab-studio.com/guide/yukidama-tips/</loc></url>
+<url><loc>https://lablab-studio.com/guide/garapon-tips/</loc></url>
+<url><loc>https://lablab-studio.com/guide/bowling-tips/</loc></url>
+<url><loc>https://lablab-studio.com/guide/chaos-soccer-tips/</loc></url>
+<url><loc>https://lablab-studio.com/guide/buttobi-giin-tips/</loc></url>
+<url><loc>https://lablab-studio.com/guide/loto7-odds/</loc></url>
 </urlset>

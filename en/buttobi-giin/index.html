@@ -16,10 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mini Game Plaza">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@konnya_caramel">
+<meta name="twitter:creator" content="@konnya_caramel">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221">
+<link rel="stylesheet" href="/assets/site.css?v=20261223b">
 <!-- AdSense（ゲーム内広告 H5 Games Ads 対応） -->
 <script async data-ad-client="ca-pub-2711979482605780" data-ad-frequency-hint="60s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2711979482605780" crossorigin="anonymous"></script>
 <script>window.adsbygoogle=window.adsbygoogle||[];var adBreak=adConfig=function(o){adsbygoogle.push(o)};adConfig({preloadAdBreaks:'on',sound:'on'});</script>
@@ -41,9 +43,11 @@
 <h2>Controls</h2><table class="ctr"><tr><th>Phone</th><td>Tap a lawmaker to pick them. In the hall, drag with one finger to pan, two fingers to zoom and rotate, double-tap empty space to reset</td></tr><tr><th>Computer</th><td>Click to pick. Drag to pan, right-drag to rotate, wheel to zoom. Space also works for power, angle and punch</td></tr></table>
 </section>
 
-<section class="text"><h2>Tips</h2><ul class="tips"><li>Bad lawmakers say sleepy, money, gaming or heckling lines. You don&#x27;t need to read Japanese to spot the snoring ones, the ones holding cash and the ones on their phones.</li><li>Honest lawmakers&#x27; records include misleading lines on purpose, so check before escorting anyone out.</li><li>Score = distance × how bad they are. Red-handed ×1.5, consecutive successes give a combo up to ×2, and each second left adds 5 points.</li><li>Around 45° flies farthest. For power, stop just before the needle reaches the right end.</li></ul>
+<section class="text"><h2>Tips</h2><ul class="tips"><li>Bad lawmakers say sleepy, money, gaming or heckling lines. You don&#x27;t need to read Japanese to spot the snoring ones, the ones holding cash and the ones on their phones.</li><li>Honest lawmakers&#x27; records include misleading lines on purpose, so check before escorting anyone out.</li><li>Score = distance × how bad they are. Red-handed ×1.5, consecutive successes give a combo (×1.25 on the 2nd case, ×1.5 on the 3rd), and each second left adds 5 points.</li><li>Around 45° flies farthest. For power, stop just before the needle reaches the right end.</li></ul>
 <h2>About this game</h2><p>A satirical comedy. Every lawmaker's name, record and story is fictional and has nothing to do with any real person or group. The game's text is in Japanese only for now.</p></section>
-<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="bowling"><a class="card-link" href="/en/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="Rolling Strike screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<section><h2 class="sec">More games</h2><div class="grid"><div class="card" data-game="yukidama" data-added="2026-12-23"><a class="card-link" href="/en/yukidama/"><span class="thumbwrap"><img class="thumb" src="/yukidama/thumb.jpg" alt="Goro Goro Snowball screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
+<div class="body"><h3>Goro Goro Snowball</h3><p>Roll a snowball, recruit a crew from mountain cabins and push it down to the village square. The bigger it gets, the more hands you need. A 3D strategy game.</p><div class="tags"><span>Phone &amp; PC</span><span>6–12 min</span><span>3D</span></div></div></a>
+<div class="meta"><button class="fav" type="button" data-game="yukidama" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="yukidama"></span></div></div><div class="card" data-game="bowling"><a class="card-link" href="/en/bowling/"><span class="thumbwrap"><img class="thumb" src="/bowling/thumb.jpg" alt="Rolling Strike screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>Rolling Strike</h3><p>Drag left and right to knock down pins in an endless bowling lane. At the end, every pin you collected gets smashed at once!</p><div class="tags"><span>Mobile-friendly</span><span>1-minute rounds</span></div></div></a>
 <div class="meta"><button class="fav" type="button" data-game="bowling" aria-pressed="false" aria-label="Add to favorites"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg></button><span class="plays" data-game="bowling"></span></div></div><div class="card" data-game="chaos-soccer"><a class="card-link" href="/en/chaos-soccer/"><span class="thumbwrap"><img class="thumb" src="/chaos-soccer/thumb.jpg" alt="Chaos Soccer screenshot" loading="lazy" width="800" height="600"><span class="new" hidden>NEW</span></span>
 <div class="body"><h3>Chaos Soccer</h3><p>Punching OK, handballs OK, and you can even move the goals. Soccer with no referee and no rules. Time stops, the pitch freezes, anything goes!</p><div class="tags"><span>Mobile-friendly</span><span>90-second matches</span><span>3D</span></div></div></a>
@@ -59,6 +63,7 @@
 let started=false;
 function load(){if(started)return;started=true;
  try{window.LL&&LL.played(box.dataset.game)}catch(e){}
+ 
  const f=document.createElement('iframe');f.src='/buttobi-giin/play.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
  box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});
  document.getElementById('fsOpen').hidden=false;}
@@ -80,8 +85,9 @@ btn.addEventListener('click',()=>{btn.disabled=true;btn.textContent='Loading…'
  adBreak({type:'start',name:'game_start',beforeAd:()=>clearTimeout(fb),adBreakDone:()=>{clearTimeout(fb);load()}});
 });}
 </script>
-<footer class="site-foot"><nav><a href="/en/">Home</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/contact/">Contact</a></nav>
+<footer class="site-foot"><nav><a href="/en/">Home</a><a href="/en/news/">News</a><a href="/en/about/">About</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/contact/">Contact</a></nav>
+<p class="x-link"><a href="https://x.com/konnya_caramel" target="_blank" rel="noopener me"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-7-6.2 7H1.4l8.1-9.3L1 2h7l4.9 6.4L18.9 2zm-1.2 18h1.9L7.4 4H5.4l12.3 16z"/></svg> @konnya_caramel</a></p>
 <p>© 2026 Mini Game Plaza</p></footer>
-<script src="/assets/site.js?v=20261221"></script>
+<script src="/assets/site.js?v=20261223b"></script>
 </body>
 </html>
