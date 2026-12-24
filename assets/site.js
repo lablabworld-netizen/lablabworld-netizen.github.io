@@ -102,5 +102,19 @@
     },
   };
 
+  /* 表示の切り替え（トップのゲーム一覧）。スマホは最初から小さく並べる */
+  const grid = document.getElementById('games-grid');
+  function setView(v, keep) {
+    if (!grid) return;
+    grid.classList.toggle('compact', v === 'compact');
+    for (const b of $$('[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === v);
+    if (keep) { try { localStorage.setItem('ll_view', v); } catch (e) {} }
+  }
+  if (grid) {
+    let v = null; try { v = localStorage.getItem('ll_view'); } catch (e) {}
+    setView(v || (matchMedia('(max-width: 600px)').matches ? 'compact' : 'large'));
+    document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view, true); });
+  }
+
   paintFavs(); filter();
 })();
