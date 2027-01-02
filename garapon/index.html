@@ -66,7 +66,7 @@ let started=false;
 function load(){if(started)return;started=true;
  try{window.LL&&LL.played(box.dataset.game)}catch(e){}
  
- const f=document.createElement('iframe');f.src='/garapon/play.html';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
+ const f=document.createElement('iframe');f.src='/garapon/play.html?v=49a53e6b';f.title=document.querySelector('h1').textContent;f.allow='autoplay; fullscreen';
  box.appendChild(f);cover.remove();f.addEventListener('load',()=>{try{f.focus()}catch(e){}});
  document.getElementById('fsOpen').hidden=false;}
 // 全画面：使える端末は本物の全画面、iPhoneなどは画面いっぱいに広げる
