@@ -81,7 +81,7 @@
     }
   }
 
-  /* プレイ数 */
+  /* プレイ数。トップではランキングと「いま人気No.1」も作る */
   const slots = $$('.plays[data-game]');
   if (slots.length) {
     fetch(API + '/counts').then(r => (r.ok ? r.json() : {})).then(c => {
@@ -89,7 +89,29 @@
         const n = Number(c[s.dataset.game]) || 0;
         if (n >= MIN_SHOW) s.textContent = T.plays(n);
       }
+      ranking(c);
     }).catch(() => {});
+  }
+  function ranking(c) {
+    const sec = document.getElementById('rank');
+    if (!sec) return;
+    const list = $$('#games-grid .card').map(el => ({ el, g: el.dataset.game, n: Number(c[el.dataset.game]) || 0 }))
+      .sort((a, b) => b.n - a.n).slice(0, 3).filter(x => x.n > 0);
+    if (!list.length || list[0].n < MIN_SHOW) return;
+    const ol = sec.querySelector('.rank');
+    list.forEach((x, i) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = x.el.querySelector('.card-link').getAttribute('href');
+      const rk = document.createElement('span'); rk.className = 'rk'; rk.textContent = i + 1;
+      const img = document.createElement('img'); img.src = x.el.querySelector('.thumb').getAttribute('src'); img.alt = ''; img.width = 72; img.height = 54;
+      const tx = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small');
+      b.textContent = x.el.querySelector('h3').textContent;
+      sm.textContent = x.n >= MIN_SHOW ? T.plays(x.n) : '';
+      tx.append(b, sm); a.append(rk, img, tx); li.append(a); ol.append(li);
+    });
+    sec.hidden = false;
+    const badge = document.querySelector('.badge[data-feat]');
+    if (badge && badge.dataset.feat === list[0].g) badge.textContent = EN ? 'No.1 right now' : 'いま人気 No.1';
   }
 
   /* ゲーム開始時に呼ばれる */
