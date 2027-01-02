@@ -89,6 +89,7 @@ button.aid:active{transform:scale(.96)}
 #end{padding-bottom:26px}#end>div{position:relative;justify-items:stretch;padding:28px 20px 20px;transform:rotate(-.8deg);background:repeating-linear-gradient(0deg,#0000 0 3px,#c9bfae2e 3px 4px),repeating-linear-gradient(90deg,#fffdf7 0 3px,#f6f0e4 3px 4px);box-shadow:0 5px 14px #6b241a66}
 #end>div::before,#end>div::after{content:"";position:absolute;top:-13px;width:92px;height:28px;background:#fff8e6cc;box-shadow:0 1px 3px #6b241a55}#end>div::before{left:-14px;transform:rotate(-24deg)}#end>div::after{right:-14px;transform:rotate(22deg)}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1 1 150px}
+.shr{display:flex;gap:8px;width:100%}.shr a,.shr button{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;border-radius:999px;background:var(--ink);color:var(--cream);font:700 15px/1.2 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;text-decoration:none;white-space:nowrap}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}dt{font-size:14px}dd{margin:0;font-size:22px}
 .fx{position:fixed;pointer-events:none;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;white-space:nowrap;transform:translate(-50%,-50%);animation:pop .9s ease-out forwards}
 @keyframes pop{0%{transform:translate(-50%,-30%) scale(.4) rotate(-8deg)}18%{transform:translate(-50%,-60%) scale(1.15) rotate(-5deg)}60%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%) scale(1) rotate(-3deg)}}
@@ -115,6 +116,7 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
 <section class="panel" id="end" hidden><div>
 <h2 style="font-size:24px" id="rank"></h2><div class="big" style="font-size:56px" id="fs"></div>
 <dl style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><dt id="fbl">最高得点</dt><dd id="fb"></dd></div><div><dt id="fll">最長記録</dt><dd id="fl"></dd></div><div><dt id="fnl">出し切った数</dt><dd id="fn"></dd></div><div><dt>レア発見</dt><dd id="fr"></dd></div></dl>
+<div class="shr"><a id="shX" href="#" target="_blank" rel="noopener">Xでポスト</a><a id="shL" href="#" target="_blank" rel="noopener">LINEで送る</a><button id="shC" type="button">コピー</button></div>
 <div class="duo"><button id="again" class="aid">もう1回</button><button id="back" class="aid">タイトルへ</button></div></div></section>
 
 <script>
@@ -1015,6 +1017,13 @@ function end(win){
     $('rank').textContent=win?(ST().last?'毛穴大魔王を倒した！ 全ステージ制覇':'ステージ'+stage+' クリア！ 残り'+left.toFixed(1)+'秒'):S.boss?ST().boss+'の中身が残った…':'ボスまであと'+(ST().quota-S.q)+'個だった';
     if(win&&stage<10){$('again').textContent='次のステージ';again=()=>{stage++;start('stage')}}}$('fb').textContent=sc.toLocaleString();$('fll').textContent=isS?(win&&k>1?(k>2?'★★★ の点数':'★★★ まで'):'★★ の点数'):'最長記録';$('fl').textContent=isS?(win&&k===2?'あと'+Math.ceil(goal*1.5-sc).toLocaleString():(goal*(win&&k>2?1.5:1)).toLocaleString()):rec.mm.toFixed(1)+'mm';$('fn').textContent=S.n+'個';$('fr').textContent=S.rare+'個';$('fnl').textContent='出し切った数';
   if(last==='relax'){const t=Math.round(S.el);$('rank').textContent='おつかれさまでした';$('fs').textContent=S.n+'個';$('fbl').textContent='癒された時間';$('fb').textContent=(t/60|0)+'分'+t%60+'秒';$('fnl').textContent='最後の武器';$('fn').textContent=TOOL[S.lv][0]}
+  /* 結果をシェア：説明ページのURLを付ける */
+  {const U=new URL('./',location.href).href,t=Math.round(S.el||0);let st;
+   if(last==='relax')st='「ニキビ師」の癒しモードで'+S.n+'個しぼりました（'+(t/60|0)+'分'+t%60+'秒）';
+   else if(win)st='「ニキビ師」ステージ'+stage+'の'+ST().boss+'を倒した！ '+'★'.repeat(k)+'☆'.repeat(3-k)+' '+sc.toLocaleString()+'点';
+   else st='「ニキビ師」ステージ'+stage+'、'+(S.boss?ST().boss+'の中身が'+hp+'%残った…':'ボスまでたどり着けず…')+' '+sc.toLocaleString()+'点';
+   const tx=st+' #ニキビ師';$('shX').href='https://x.com/intent/post?text='+encodeURIComponent(tx)+'&url='+encodeURIComponent(U);$('shL').href='https://line.me/R/msg/text/?'+encodeURIComponent(tx+'\n'+U);
+   $('shC').textContent='コピー';$('shC').onclick=()=>{const v=tx+' '+U;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{$('shC').textContent='コピーした！'}).catch(()=>{prompt('コピーしてください',v)})}}
   show('end');
 }
 $('relax').onclick=()=>start('relax');let last='stage',again=()=>start(last);$('again').onclick=()=>again();$('map').onclick=()=>{audio();save();stages()};$('sb').onclick=()=>show('demo');
